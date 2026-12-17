@@ -1,0 +1,5 @@
+{
+  "name": "@folio/client",
+  "private": true,
+  "type": "module"
+}

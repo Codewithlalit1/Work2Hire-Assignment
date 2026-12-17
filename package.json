@@ -1,0 +1,13 @@
+{
+  "name": "folio",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "client",
+    "server",
+    "shared"
+  ],
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}
