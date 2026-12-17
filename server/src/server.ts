@@ -1,6 +1,9 @@
-import express from 'express';
+import { createApp } from './app.js';
+import { loadConfig } from './config.js';
 
-const app = express();
-const port = 3001;
-
-app.listen(port, () => console.info(`Folio API listening on port ${port}`));
+const config = loadConfig();
+const server = createApp(config.CLIENT_ORIGIN).listen(config.PORT, () => {
+  console.info(`Folio API listening at http://localhost:${config.PORT}`);
+});
+server.requestTimeout = 30_000;
+server.headersTimeout = 15_000;
