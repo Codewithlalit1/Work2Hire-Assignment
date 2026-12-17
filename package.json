@@ -9,5 +9,34 @@
   ],
   "engines": {
     "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "npm run build -w @folio/shared && concurrently -k -n api,web \"npm run dev -w @folio/server\" \"npm run dev -w @folio/client\"",
+    "build": "npm run build -w @folio/shared && npm run build -w @folio/client && npm run build -w @folio/server",
+    "start": "npm run start -w @folio/server",
+    "typecheck": "npm run build -w @folio/shared && npm run typecheck -w @folio/client && npm run typecheck -w @folio/server",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "pretest": "npm run build -w @folio/shared",
+    "test": "vitest run",
+    "test:e2e": "npm run build -w @folio/shared && playwright test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@playwright/test": "^1.58.0",
+    "@testing-library/jest-dom": "^6.9.0",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/node": "^22.19.0",
+    "@types/supertest": "^6.0.3",
+    "concurrently": "^9.2.1",
+    "eslint": "^9.39.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "jsdom": "^27.4.0",
+    "prettier": "^3.8.0",
+    "supertest": "^7.2.2",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.53.0",
+    "vitest": "^4.0.0"
   }
 }
