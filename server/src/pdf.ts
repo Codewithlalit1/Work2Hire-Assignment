@@ -12,8 +12,14 @@ export async function extractPdf(buffer: Buffer): Promise<{ text: string }> {
     if (info.total > MAX_PAGES) {
       throw new AppError(422, 'PAGE_LIMIT', `Choose a resume with at most ${MAX_PAGES} pages.`);
     }
-    const result = await parser.getText();
-    const text = result.pages.map((page) => page.text.trim()).join('\n\n').trim();
+    // Inline annotations preserve the context of link labels even when URLs are hidden on paper.
+    const result = await parser.getText({ parseHyperlinks: true });
+    const text = result.pages
+      .map((page) => page.text.replace(/[^\S\r\n]+/gu, ' ').trim())
+      .join('\n\n')
+      .replace(/\r\n?/gu, '\n')
+      .replace(/\n{3,}/gu, '\n\n')
+      .trim();
     if ((text.match(/[\p{L}\p{N}]/gu) ?? []).length < 10) {
       throw new AppError(422, 'NO_EXTRACTABLE_TEXT', 'This PDF has too little selectable text. Scanned resumes are currently unsupported.');
     }
